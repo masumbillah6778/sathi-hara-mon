@@ -1,0 +1,1129 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text to Speech Reader</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --blue:#087df5;
+ --green:#078b39;
+ --border:#c9e2ff;
+}
+
+body{
+ margin:0;
+ padding:10px 10px 125px;
+ background:#edf5ff;
+ color:#10182b;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+
+/* HEADER */
+.header{
+ background:linear-gradient(110deg,#00a92e,#087b30);
+ border-radius:25px;
+ color:white;
+ text-align:center;
+ padding:12px 55px;
+ position:relative;
+ box-shadow:0 4px 12px #0001;
+}
+
+.header-icon{
+ position:absolute;
+ left:18px;
+ top:50%;
+ transform:translateY(-50%);
+ font-size:42px;
+}
+
+.header h1{
+ margin:0;
+ font-size:clamp(20px,4vw,38px);
+}
+
+.header p{
+ margin:3px 0 0;
+ color:#ffed00;
+ font-weight:bold;
+ font-size:clamp(13px,2.5vw,22px);
+}
+
+.settings-top{
+ position:absolute;
+ right:18px;
+ top:50%;
+ transform:translateY(-50%);
+ font-size:32px;
+ cursor:pointer;
+}
+
+/* VOICE AREA */
+.voice-area{
+ margin-top:15px;
+ display:flex;
+ gap:12px;
+ align-items:center;
+ background:#fff;
+ border-radius:22px;
+ padding:12px;
+ box-shadow:0 3px 12px #0001;
+}
+
+.voice-list{
+ flex:1;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+
+.voice-card{
+ position:relative;
+ border:2px solid #d7e5f6;
+ border-radius:19px;
+ padding:10px 4px;
+ text-align:center;
+ background:#fff;
+ cursor:pointer;
+ transition:.2s;
+ min-width:0;
+}
+
+.voice-card.selected{
+ border:3px solid var(--blue);
+ background:#eaf5ff;
+}
+
+.avatar{
+ width:85px;
+ height:85px;
+ max-width:90%;
+ margin:0 auto 7px;
+ border-radius:50%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:48px;
+}
+
+.voice-card:nth-child(1) .avatar{background:#a5ddf7}
+.voice-card:nth-child(2) .avatar{background:#f8c0d8}
+.voice-card:nth-child(3) .avatar{background:#b7edca}
+.voice-card:nth-child(4) .avatar{background:#e4c4fa}
+
+.voice-card strong{
+ display:block;
+ font-size:clamp(11px,2vw,19px);
+ line-height:1.5;
+}
+
+.voice-card small{
+ font-size:clamp(10px,1.8vw,16px);
+ font-weight:bold;
+}
+
+.voice-card:nth-child(1) small{color:#0756db}
+.voice-card:nth-child(2) small{color:#ec1685}
+.voice-card:nth-child(3) small{color:#078a36}
+.voice-card:nth-child(4) small{color:#8a22df}
+
+.check{
+ position:absolute;
+ right:7px;
+ top:7px;
+ width:26px;
+ height:26px;
+ border-radius:50%;
+ background:#087df5;
+ color:white;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ font-size:17px;
+}
+
+.voice-card.selected .check{display:flex}
+
+.download-button{
+ width:135px;
+ min-width:70px;
+ height:130px;
+ border:0;
+ border-radius:22px;
+ background:linear-gradient(140deg,#03a5fa,#0759f8);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:62px;
+ box-shadow:0 5px 10px #087df533;
+ opacity:.75;
+ cursor:not-allowed;
+}
+
+/* READER */
+.reader-box{
+ margin-top:16px;
+ border:2px solid #54b6ff;
+ border-radius:23px;
+ background:white;
+ padding:22px;
+ min-height:280px;
+ max-height:48vh;
+ overflow-y:auto;
+ font-size:clamp(18px,3vw,30px);
+ line-height:1.9;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.word-active{
+ background:#fff000;
+ color:#d00000;
+ border-radius:6px;
+ padding:0 3px;
+}
+
+.status{
+ text-align:center;
+ font-size:13px;
+ color:#64748b;
+ margin:8px 0;
+ min-height:18px;
+}
+
+/* PLAYER */
+.player{
+ position:fixed;
+ bottom:0;
+ left:10px;
+ right:10px;
+ z-index:20;
+ min-height:105px;
+ background:linear-gradient(120deg,#fff,#e1efff);
+ border:2px solid #b6d9ff;
+ border-radius:28px;
+ box-shadow:0 -3px 15px #3177bd33;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:12px 18px;
+}
+
+.play-btn{
+ flex-shrink:0;
+ width:75px;
+ height:75px;
+ border:0;
+ border-radius:50%;
+ background:linear-gradient(145deg,#00baff,#0755ef);
+ color:white;
+ font-size:35px;
+ cursor:pointer;
+ box-shadow:0 3px 9px #087df555;
+}
+
+.time{
+ font-size:clamp(12px,2vw,19px);
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+.progress{
+ flex:1;
+ min-width:35px;
+ height:12px;
+ background:#b1c5df;
+ border-radius:20px;
+ cursor:pointer;
+ position:relative;
+}
+
+.progress-fill{
+ height:100%;
+ width:0;
+ background:#087df5;
+ border-radius:20px;
+}
+
+.volume-area{
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+
+.volume-icon{
+ font-size:27px;
+ cursor:pointer;
+}
+
+.volume-slider{
+ width:75px;
+ accent-color:#087df5;
+ cursor:pointer;
+}
+
+.speed-display{
+ display:none;
+ border:0;
+ border-radius:30px;
+ padding:9px 12px;
+ background:#087df5;
+ color:white;
+ font-weight:bold;
+ font-size:14px;
+}
+
+.more-btn{
+ width:48px;
+ height:55px;
+ border:2px solid #80bfff;
+ background:#eaf4ff;
+ color:#087df5;
+ border-radius:13px;
+ font-size:30px;
+ cursor:pointer;
+}
+
+/* THREE DOT MENU */
+.menu{
+ display:none;
+ position:fixed;
+ right:20px;
+ bottom:112px;
+ z-index:30;
+ width:225px;
+ background:white;
+ border:1px solid #b8d8ff;
+ border-radius:17px;
+ padding:10px;
+ box-shadow:0 5px 22px #0002;
+}
+
+.menu.open{display:block}
+
+.menu-title{
+ font-size:16px;
+ font-weight:bold;
+ padding:8px;
+}
+
+.speed-option{
+ display:block;
+ width:100%;
+ padding:8px 12px;
+ border:0;
+ background:white;
+ text-align:left;
+ font-size:16px;
+ border-radius:7px;
+ cursor:pointer;
+}
+
+.speed-option.active{
+ background:#087df5;
+ color:white;
+}
+
+.menu-action{
+ display:block;
+ width:100%;
+ padding:12px 8px;
+ background:white;
+ border:0;
+ border-top:1px solid #e5eaf2;
+ text-align:left;
+ font-size:15px;
+ cursor:pointer;
+}
+
+/* VOICE MENU */
+.voice-menu{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:40;
+ background:#0007;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.voice-menu.open{display:flex}
+
+.voice-dialog{
+ background:white;
+ border-radius:20px;
+ padding:20px;
+ width:100%;
+ max-width:400px;
+}
+
+.voice-dialog h3{margin-top:0}
+
+.voice-dialog button{
+ width:100%;
+ padding:12px;
+ margin:5px 0;
+ border:1px solid #d8e4f2;
+ border-radius:10px;
+ background:#f7faff;
+ cursor:pointer;
+}
+
+.close-btn{
+ background:#e8f2ff!important;
+ color:#075fc4;
+ font-weight:bold;
+}
+
+/* SETTINGS */
+.settings-dialog{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:50;
+ background:#0007;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.settings-dialog.open{display:flex}
+
+.settings-content{
+ width:100%;
+ max-width:350px;
+ background:white;
+ padding:20px;
+ border-radius:18px;
+}
+
+.settings-content button{
+ width:100%;
+ padding:12px;
+ border:0;
+ border-radius:9px;
+ background:#087df5;
+ color:white;
+ margin-top:12px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+ body{padding:7px 7px 100px}
+
+ .header{
+  padding:12px 43px;
+  border-radius:17px;
+ }
+
+ .header-icon{font-size:25px;left:9px}
+ .header h1{font-size:19px}
+ .header p{font-size:11px}
+ .settings-top{font-size:23px;right:9px}
+
+ .voice-area{gap:6px;padding:7px;border-radius:15px}
+ .voice-list{gap:5px}
+ .voice-card{padding:7px 2px;border-radius:12px}
+ .avatar{width:45px;height:45px;font-size:27px}
+ .voice-card strong{font-size:10px}
+ .voice-card small{font-size:9px}
+ .check{width:19px;height:19px;font-size:12px;right:3px;top:3px}
+
+ .download-button{
+  width:49px;
+  height:64px;
+  min-width:49px;
+  font-size:27px;
+  border-radius:12px;
+ }
+
+ .reader-box{
+  padding:14px;
+  min-height:250px;
+  max-height:48vh;
+  border-radius:15px;
+  font-size:18px;
+ }
+
+ .player{
+  left:6px;
+  right:6px;
+  min-height:80px;
+  padding:8px;
+  gap:7px;
+  border-radius:19px;
+ }
+
+ .play-btn{width:48px;height:48px;font-size:23px}
+ .time{font-size:10px}
+ .progress{height:9px}
+ .volume-area{gap:3px}
+ .volume-icon{font-size:20px}
+ .volume-slider{width:42px}
+ .more-btn{width:34px;height:43px;font-size:23px}
+ .speed-display{font-size:11px;padding:7px}
+ .menu{right:10px;bottom:90px;width:205px}
+}
+
+@media(max-width:370px){
+ .volume-slider{display:none}
+ .speed-display{display:block}
+ .time{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <span class="header-icon">🎵</span>
+ <h1>সাথী হারা মন</h1>
+ <p>পাঠ - ১</p>
+ <span class="settings-top" onclick="openSettings()">🔊</span>
+</header>
+
+<!-- VOICE CARDS -->
+<section class="voice-area">
+ <div class="voice-list">
+
+  <div class="voice-card selected" data-lang="bn" data-gender="male">
+   <span class="check">✓</span>
+   <div class="avatar">👨🏻</div>
+   <strong>কণ্ঠ</strong>
+   <small>ছেলে</small>
+  </div>
+
+  <!--<div class="voice-card" data-lang="bn" data-gender="female">
+   <span class="check">✓</span>
+   <div class="avatar">👨🏼</div>
+   <strong>কণ্ঠ</strong>
+   <small>ছেলে</small>
+  </div>-->
+
+  <div class="voice-card" data-lang="en" data-gender="male">
+   <span class="check">✓</span>
+   <div class="avatar">👩🏻</div>
+   <strong>কন্ঠ</strong>
+   <small>মেয়ে</small>
+  </div>
+
+  <!--<div class="voice-card" data-lang="en" data-gender="female">
+   <span class="check">✓</span>
+   <div class="avatar">👩🏼</div>
+   <strong>কন্ঠ</strong>
+   <small>মেয়ে</small>
+  </div>-->
+
+ </div>
+
+ <button class="download-button" disabled title="Download আপাতত বন্ধ">
+  <svg width="52" height="52" viewBox="0 0 24 24"
+   fill="none" stroke="white" stroke-width="2.5"
+   stroke-linecap="round" stroke-linejoin="round">
+   <path d="M12 3v12"/>
+   <path d="m6 10 6 6 6-6"/>
+   <path d="M4 19v2h16v-2"/>
+  </svg>
+ </button>
+</section>
+
+<div class="status" id="status">কণ্ঠ নির্বাচন করে Play বাটনে চাপ দিন</div>
+
+<!-- নিজের লেখা এই অংশের ভেতরে পরিবর্তন করবেন -->
+<section class="reader-box" id="reader">
+ <div id="readerText">
+সাথী হারা মন
+বিসমিল্লাহির রহমানির রহিম।
+আসসালামু আলাকুম ওয়া রাহমাতুল্লাহ।
+প্রিয় পাঠক বন্ধুরা কেমন আছেন ? আশা করি ভালোই আছেন।আমি মোঃ তুহিন হোসেন - মুন্না। (সাথী হারা মন ) আমার উপন্যাসটির নাম। আমার এ উপন্যাসটি অনেক দুঃখের অনেক ব্যথার। প্রতিটি পৃষ্ঠায় কতোনা দুচখের হাজারো অশ্রু ঝরে পড়েছে প্রতিটি লাইনে প্রতিটি শব্দে।
+অশ্রু সিক্ত দুটি কথাঃ- কোনো পাঠক বন্ধু আমার এই উপন্যাসটি পড়ে দয়াকরে হাসাহাসি করবেন না।দয়াকরে কেও খারাপ মন্তব্যে করবেন না। হয়তো আমি সম্পূর্ণ ভাবে মনের ভাব প্রকাশ করতে পারিনি।উপন্যাসটির মধ্যে রয়েছে অনেক আনান্দ , অনেক আবেগ , অনেক মায়া , অনেক বিরাহ ব্যথা।এটা আমার জীবনের সর্ব প্রথম উপন্যাস। উপন্যাসটির প্রতিটি শব্দে প্রতিটি লাইনের মধ্যে রয়েছে অফুরান্ত বুক ভরা ভালোবাসা। আর দুনয়ন ভরা টলমলে অশ্রু।কখনই ভাবিনি আমার জীবনের সাথে এ রকম একটা হৃদয় ভাঙ্গা ঝড় এসে আমার মন , প্রাণ ও বাকি জীবনকে ভেঙ্গে চুরে তচনচ হয়ে যাবে। আমি দোয়া করি আমার জীবনে যেটা ঘটেছে আমার পাঠক বন্ধুদের জীবনে যেনো এরকম ঘটনা কখনই না ঘটে।
+বিঃদ্রঃ- এই উপন্যাসটি একান্ত ব্যক্তিগত। উপন্যাসটির সমস্ত কাল , স্থান , চরিত্র ও ঘটনাবলী সম্পূর্ণ সত্যিকার এবং লেখকের সাথে ঘটে যাওয়া এক মর্মান্তিক ঘটনা।কোনো পাঠক এই উপন্যাসটির মধ্যে যদি কোনো ভুল পেয়ে থাকেন তাহলে সঙ্গে সঙ্গে সেটা লেখকের কাছে জানাবেন। উপন্যাসটি পড়ে দয়াকরে কেও লেখককে কোনো প্রকার প্রশ্ন করবেন না। তবে যেখানে বুঝতে না পারবেন সেখানে লেখকের সাহায্য নিতে পারবেন।
+লেখক পরিচিতিঃ- লেখক মোঃ তুহিন হোসেন - মুন্না ১৯৯৭ সালের পনেরই আগষ্ট সাতক্ষীরা জেলায় জন্ম গ্রহণ করেন।তার বাবার নাম মোঃ মোশাররফ হোসেন এবং মায়ের নাম মনোয়ারা বেগম।২০১২ সালে তিনি বল্লী মোঃ মুজিবুর রহমান মাধ্যমিক বিদ্যালয় থেকে ( এস.এস.সি. ) পাস করেন।
+উপন্যাসের চরিত্র পরিচিতিঃ- সাথী হারামন উপন্যাসের চরিত্রগুলোর মধ্যে - পারভেজ , সাইফুল , হাবিবুর , হুমায়ূন , শাহিনা , মন্টু , সোনাভান , ফারিয়া , বাবা - মা , ভাই - বোন , কাকা - কাকী , দাদা - দাদি , নানা - নানি , মামা - মামি , প্রতিবেশীরা এবং মুন্না ও রাখি উল্লেখযোগ্য।
+
+চরিত্র গুলোর মধ্যেমনি মুন্না এবং রাখি।
+
+উপন্যাসের ঘটনার প্রথম জন্ম হয় - পারভেজ ও সাইফুলের মাধ্যেমে। পারভেজ মুন্নার অন্তরঙ্গ বন্ধু।সাইফুল পারভেজের সহদয়। হাবিবুর মুন্নার বন্ধু এবং প্রতিবেশী ভাই।হুমায়ূন মুন্নার বন্ধু সেও প্রতিবেশী ভাই।সোহাগ মুন্নার বন্ধু সেও প্রতিবেশী ভাই। শাহিনা মুন্নার প্রতিবেশী বোন।মন্টু মুন্নার ফুফাতো সমবয়সী ছোট ভাই।সোনাভান রাখির গ্রাম্য অন্তরঙ্গ বান্ধবী।ফারিয়া রাখির শহরী অন্তরঙ্গ বান্ধবী।
+ </div>
+</section>
+
+<!-- THREE DOT MENU -->
+<div class="menu" id="menu">
+ <div class="menu-title">⚡ Playback Speed</div>
+
+ <button class="speed-option" data-speed="0.5">0.5×</button>
+ <button class="speed-option" data-speed="0.75">0.75×</button>
+ <button class="speed-option active" data-speed="1">✓　1.0×</button>
+ <button class="speed-option" data-speed="1.25">1.25×</button>
+ <button class="speed-option" data-speed="1.5">1.5×</button>
+ <button class="speed-option" data-speed="2">2.0×</button>
+
+ <button class="menu-action" onclick="openVoiceMenu()">🔊　Voice Selection　›</button>
+ <button class="menu-action" onclick="openSettings()">⚙️　Settings</button>
+</div>
+
+<!-- VOICE SELECTION POPUP -->
+<div class="voice-menu" id="voiceMenu">
+ <div class="voice-dialog">
+  <h3>কণ্ঠ নির্বাচন করুন</h3>
+  <button onclick="chooseVoice('bn','male')">👨🏻 বাংলা ছেলে কণ্ঠ</button>
+  <!--<button onclick="chooseVoice('bn','female')">👩🏼 বাংলা মেয়ে কণ্ঠ</button>
+  <button onclick="chooseVoice('en','male')">👨🏼 English Male Voice</button>-->
+  <button onclick="chooseVoice('en','female')">👩🏻 English Female Voice</button>
+  <button class="close-btn" onclick="closeVoiceMenu()">বন্ধ করুন</button>
+ </div>
+</div>
+
+<!-- SETTINGS POPUP -->
+<div class="settings-dialog" id="settingsDialog">
+ <div class="settings-content">
+  <h3>⚙️ Settings</h3>
+  <p>Text to Speech Reader</p>
+  <p>ভাষা: বাংলা ও ইংরেজি</p>
+  <p>Speech Engine: Browser Speech Synthesis</p>
+  <button onclick="closeSettings()">বন্ধ করুন</button>
+ </div>
+</div>
+
+<!-- FIXED PLAYER -->
+<div class="player">
+
+ <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+
+ <span class="time" id="timeDisplay">00:00 / 00:00</span>
+
+ <div class="progress" id="progressBar">
+  <div class="progress-fill" id="progressFill"></div>
+ </div>
+
+ <div class="volume-area">
+  <span class="volume-icon" onclick="toggleMute()">🔊</span>
+  <input class="volume-slider" id="volumeSlider"
+   type="range" min="0" max="1" step="0.05" value="1">
+ </div>
+
+ <button class="speed-display" id="speedDisplay">1.0×</button>
+
+ <button class="more-btn" onclick="toggleMenu()">⋮</button>
+
+</div>
+
+<script>
+/* ==================================
+   TEXT TO SPEECH READER
+================================== */
+
+const synth = window.speechSynthesis;
+
+const readerText = document.getElementById("readerText");
+const reader = document.getElementById("reader");
+const statusBox = document.getElementById("status");
+
+const playBtn = document.getElementById("playBtn");
+const timeDisplay = document.getElementById("timeDisplay");
+const progressFill = document.getElementById("progressFill");
+const progressBar = document.getElementById("progressBar");
+const volumeSlider = document.getElementById("volumeSlider");
+const speedDisplay = document.getElementById("speedDisplay");
+
+const voiceCards = [...document.querySelectorAll(".voice-card")];
+
+let selectedLang = "bn";
+let selectedGender = "male";
+let selectedVoice = null;
+
+let speed = 1;
+let volume = 1;
+let muted = false;
+
+let isPlaying = false;
+let isPaused = false;
+let currentPosition = 0;
+let currentUtterance = null;
+let totalCharacters = 0;
+let currentText = "";
+
+let availableVoices = [];
+let estimatedDuration = 0;
+
+// Timing clock independent of speech boundary events
+let elapsedBeforePause = 0;
+let clockStartedAt = 0;
+let clockTimer = null;
+let playbackStartPosition = 0;
+
+// Highlight tracking
+let lastHighlightedStart = -1;
+
+/* VOICE LIST */
+function loadVoices(){
+ availableVoices = synth.getVoices();
+
+ if(!availableVoices.length) return;
+
+ voiceCards.forEach(card=>{
+  const lang = card.dataset.lang;
+  const gender = card.dataset.gender;
+
+  const found = findVoice(lang,gender);
+  card.dataset.available = found ? "yes" : "no";
+  card.title = found ? found.name : "এই কণ্ঠটি ডিভাইসে পাওয়া যায়নি";
+ });
+}
+
+function findVoice(lang,gender){
+ const matching = availableVoices.filter(v=>{
+  const l = v.lang.toLowerCase();
+
+  if(lang==="bn") return l.startsWith("bn");
+  return l.startsWith("en");
+ });
+
+ if(!matching.length) return null;
+
+ const hints = gender==="female"
+  ? ["female","woman","zira","samantha","susan"]
+  : ["male","man","david","mark","daniel"];
+
+ const genderMatch = matching.find(v=>
+  hints.some(h=>v.name.toLowerCase().includes(h))
+ );
+
+ return genderMatch || matching[0];
+}
+
+if(synth){
+ synth.onvoiceschanged = loadVoices;
+ loadVoices();
+}
+
+/* CARD SELECTION */
+voiceCards.forEach(card=>{
+ card.addEventListener("click",()=>{
+  chooseVoice(card.dataset.lang,card.dataset.gender);
+ });
+});
+
+function chooseVoice(lang,gender){
+ selectedLang = lang;
+ selectedGender = gender;
+
+ voiceCards.forEach(card=>{
+  card.classList.toggle(
+   "selected",
+   card.dataset.lang===lang && card.dataset.gender===gender
+  );
+ });
+
+ selectedVoice = findVoice(lang,gender);
+
+ if(!selectedVoice){
+  statusBox.textContent =
+   "এই ভাষার কণ্ঠ আপনার ব্রাউজারে পাওয়া যায়নি। অন্য কণ্ঠ চেষ্টা করুন।";
+ }else{
+  statusBox.textContent =
+   "নির্বাচিত কণ্ঠ: " + selectedVoice.name;
+ }
+
+ closeVoiceMenu();
+ restartIfSpeaking();
+}
+
+/* PLAY */
+function togglePlay(){
+ if(!synth){
+  statusBox.textContent="আপনার ব্রাউজারে Speech Synthesis নেই।";
+  return;
+ }
+
+ if(isPlaying && !isPaused){
+  synth.pause();
+  pauseClock();
+  isPaused=true;
+  playBtn.textContent="▶";
+  statusBox.textContent="Pause করা হয়েছে";
+  return;
+ }
+
+ if(isPaused){
+  synth.resume();
+  resumeClock();
+  isPaused=false;
+  isPlaying=true;
+  playBtn.textContent="Ⅱ";
+  statusBox.textContent="আবার চলছে";
+  return;
+ }
+
+ startSpeech(0);
+}
+
+/* SPEECH START */
+function startSpeech(startIndex){
+ currentText = readerText.innerText.trim();
+ totalCharacters = currentText.length;
+
+ if(!totalCharacters){
+  statusBox.textContent="কোনো লেখা পাওয়া যায়নি";
+  return;
+ }
+
+ if(!selectedVoice){
+  selectedVoice = findVoice(selectedLang,selectedGender);
+ }
+
+ if(!selectedVoice){
+  statusBox.textContent="নির্বাচিত ভাষার ভয়েস পাওয়া যায়নি";
+  return;
+ }
+
+ synth.cancel();
+ stopClock();
+ clearHighlight();
+
+ lastHighlightedStart = -1;
+
+ currentPosition = startIndex;
+ playbackStartPosition = startIndex;
+ estimatedDuration = Math.max(1,
+  currentText.length / (13 * speed)
+ );
+ elapsedBeforePause = estimatedDuration *
+  (startIndex / Math.max(1,totalCharacters));
+
+ const textToSpeak = currentText.substring(startIndex);
+ const utterance = new SpeechSynthesisUtterance(textToSpeak);
+
+ utterance.voice = selectedVoice;
+ utterance.lang = selectedVoice.lang;
+ utterance.rate = speed;
+ utterance.volume = muted ? 0 : volume;
+
+ currentUtterance = utterance;
+ isPlaying = true;
+ isPaused = false;
+
+ playBtn.textContent="Ⅱ";
+ statusBox.textContent="পড়া হচ্ছে...";
+
+ startClock();
+
+ utterance.onboundary = event=>{
+  if(typeof event.charIndex==="number"){
+   currentPosition = startIndex + event.charIndex;
+
+   highlightAtPosition(currentPosition);
+   updateProgress();
+  }
+ };
+
+ utterance.onend = ()=>{
+  if(currentUtterance !== utterance) return;
+
+  stopClock();
+  isPlaying=false;
+  isPaused=false;
+  currentPosition=totalCharacters;
+  elapsedBeforePause=estimatedDuration;
+
+  playBtn.textContent="▶";
+  progressFill.style.width="100%";
+  statusBox.textContent="পড়া শেষ হয়েছে";
+
+  clearHighlight();
+  updateProgress();
+ };
+
+ utterance.onerror = event=>{
+  if(currentUtterance !== utterance) return;
+
+  stopClock();
+  isPlaying=false;
+  isPaused=false;
+  playBtn.textContent="▶";
+  statusBox.textContent="অডিও চালাতে সমস্যা হয়েছে: "+event.error;
+ };
+
+ synth.speak(utterance);
+}
+
+/* HIGHLIGHT WORD */
+function highlightWord(position,length){
+ if(!currentText) return;
+
+ const before = currentText.substring(0,position);
+ const word = currentText.substring(position,position+length);
+ const after = currentText.substring(position+length);
+
+ if(!word) return;
+
+ // একই শব্দ বারবার নতুন করে তৈরি করবে না
+ if(lastHighlightedStart === position) return;
+
+ lastHighlightedStart = position;
+
+ readerText.innerHTML =
+  escapeHTML(before) +
+  '<span class="word-active" id="activeWord">'+
+  escapeHTML(word)+'</span>'+
+  escapeHTML(after);
+
+ const active = document.getElementById("activeWord");
+
+ if(active){
+  const box = active.getBoundingClientRect();
+  const readerBox = reader.getBoundingClientRect();
+
+  if(box.top < readerBox.top || box.bottom > readerBox.bottom){
+   active.scrollIntoView({block:"nearest"});
+  }
+ }
+
+/* AUTO WORD HIGHLIGHT */
+}
+
+function highlightAtPosition(position){
+ if(!currentText) return;
+
+ const regex=/\S+/g;
+ let match;
+
+ while((match=regex.exec(currentText))!==null){
+  const start=match.index;
+  const end=start+match[0].length;
+
+  if(position>=start && position<end){
+   highlightWord(start,match[0].length);
+   return;
+  }
+
+  if(position<start){
+   highlightWord(start,match[0].length);
+   return;
+  }
+ }
+}
+
+function clearHighlight(){
+ readerText.textContent=currentText;
+ lastHighlightedStart=-1;
+}
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+/* SPEED */
+document.querySelectorAll(".speed-option").forEach(button=>{
+ button.addEventListener("click",()=>{
+  speed=Number(button.dataset.speed);
+
+  document.querySelectorAll(".speed-option").forEach(b=>{
+   b.classList.remove("active");
+   b.textContent=b.dataset.speed+"×";
+  });
+
+  button.classList.add("active");
+  button.textContent="✓　"+speed+"×";
+
+  speedDisplay.textContent=speed+"×";
+
+  toggleMenu();
+
+  restartIfSpeaking();
+ });
+});
+
+function restartIfSpeaking(){
+ if(isPlaying && !isPaused){
+  const position=currentPosition;
+  startSpeech(position);
+ }
+}
+
+/* PROGRESS + PLAYBACK CLOCK */
+function stopClock(){
+ if(clockTimer){
+  clearInterval(clockTimer);
+  clockTimer=null;
+ }
+}
+
+function getElapsed(){
+ if(!isPlaying || isPaused) return elapsedBeforePause;
+ return elapsedBeforePause + Math.max(0,(Date.now()-clockStartedAt)/1000);
+}
+
+function startClock(){
+ stopClock();
+ clockStartedAt=Date.now();
+ clockTimer=setInterval(updateClockProgress,250);
+ updateClockProgress();
+}
+
+function pauseClock(){
+ elapsedBeforePause=getElapsed();
+ stopClock();
+ updateClockProgress();
+}
+
+function resumeClock(){
+ clockStartedAt=Date.now();
+ clockTimer=setInterval(updateClockProgress,250);
+ updateClockProgress();
+}
+
+function updateClockProgress(){
+ if(!totalCharacters || !estimatedDuration) return;
+
+ const elapsed=Math.min(getElapsed(),estimatedDuration);
+ const ratio=Math.min(0.95,elapsed/estimatedDuration);
+
+ // onboundary না এলেও টাইমিং ও progress চলতে থাকবে
+ currentPosition=Math.min(
+  totalCharacters,
+  Math.max(playbackStartPosition,Math.floor(ratio*totalCharacters))
+ );
+
+ // টাইমিং অনুযায়ী শব্দ হাইলাইট
+ highlightAtPosition(currentPosition);
+
+ progressFill.style.width=(ratio*100)+"%";
+ timeDisplay.textContent=
+  formatTime(elapsed)+" / "+formatTime(estimatedDuration);
+}
+
+function updateProgress(){
+ const percentage=totalCharacters
+  ? currentPosition/totalCharacters*100
+  : 0;
+
+ progressFill.style.width=Math.min(95,percentage)+"%";
+
+ timeDisplay.textContent=
+  formatTime(getElapsed())+" / "+formatTime(estimatedDuration);
+}
+
+function formatTime(seconds){
+ seconds=Math.floor(seconds||0);
+ const m=Math.floor(seconds/60);
+ const s=seconds%60;
+ return String(m).padStart(2,"0")+":"+
+        String(s).padStart(2,"0");
+}
+
+/* SEEK */
+progressBar.addEventListener("click",event=>{
+ const rect=progressBar.getBoundingClientRect();
+ const percent=Math.max(0,Math.min(1,
+  (event.clientX-rect.left)/rect.width
+ ));
+
+ if(!totalCharacters) return;
+
+ const position=Math.floor(totalCharacters*percent);
+
+ if(isPlaying || isPaused){
+  startSpeech(position);
+ }
+});
+
+/* VOLUME */
+volumeSlider.addEventListener("input",()=>{
+ volume=Number(volumeSlider.value);
+ muted=volume===0;
+
+ if(currentUtterance){
+  currentUtterance.volume=muted?0:volume;
+ }
+
+ document.querySelector(".volume-icon").textContent=
+  muted?"🔇":"🔊";
+});
+
+function toggleMute(){
+ muted=!muted;
+
+ if(currentUtterance){
+  currentUtterance.volume=muted?0:volume;
+ }
+
+ document.querySelector(".volume-icon").textContent=
+  muted?"🔇":"🔊";
+}
+
+/* THREE DOT MENU */
+function toggleMenu(){
+ document.getElementById("menu").classList.toggle("open");
+}
+
+document.addEventListener("click",event=>{
+ const menu=document.getElementById("menu");
+ const more=document.querySelector(".more-btn");
+
+ if(!menu.contains(event.target) &&
+    !more.contains(event.target)){
+  menu.classList.remove("open");
+ }
+});
+
+/* VOICE POPUP */
+function openVoiceMenu(){
+ toggleMenu();
+ document.getElementById("voiceMenu").classList.add("open");
+}
+
+function closeVoiceMenu(){
+ document.getElementById("voiceMenu").classList.remove("open");
+}
+
+/* SETTINGS */
+function openSettings(){
+ document.getElementById("menu").classList.remove("open");
+ document.getElementById("settingsDialog").classList.add("open");
+}
+
+function closeSettings(){
+ document.getElementById("settingsDialog").classList.remove("open");
+}
+
+/* ESC KEY */
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  toggleCloseAll();
+ }
+});
+
+function toggleCloseAll(){
+ document.getElementById("menu").classList.remove("open");
+ closeVoiceMenu();
+ closeSettings();
+}
+
+/* STOP WHEN PAGE CLOSES */
+window.addEventListener("beforeunload",()=>{
+ stopClock();
+ if(synth) synth.cancel();
+});
+
+/* INITIAL */
+if(!("speechSynthesis" in window)){
+ statusBox.textContent="এই ব্রাউজার Speech Synthesis সমর্থন করে না।";
+}
+</script>
+
+</body>
+</html>
