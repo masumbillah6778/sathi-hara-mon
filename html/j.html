@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="বাংলা পাঠ ও শ্রবণ রিডার">
+<meta name="title" content="সাথী হারা মন">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+<link rel="stylesheet" href="https://masumbillah6778.github.io/fonts/bangla/bangla-custom-font.css">
+<link rel="stylesheet" href="https://masumbillah6778.github.io/css/custom-scrollbar.css">
+
+<link rel="icon" href="https://masumbillah6778.github.io/images/icon/music-icon1.png">
+
+<title>সাথী হারা মন উপন্যাস - ২০৩০</title>
+
+<link rel="stylesheet" href="https://masumbillah6778.github.io/sathi-hara-mon/css/auto-reading.css">
+</head>
+
+<body>
+
+<div class="reader">
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <div class="logo-circle">
+      <img src="https://masumbillah6778.github.io/images/music-thumbnail-10.jpg" alt="ছবি">
+    </div>
+
+    <div class="heading">
+      <h1>সাথী হারা মন <span>- মুনা</span></h1>
+      <h2>পাঠ - ১</h2>
+    </div>
+
+    <div class="logo-circle">
+      <img src="https://masumbillah6778.github.io/sathi-hara-mon/images/sathi-hara-mon.png" alt="ছবি">
+    </div>
+
+  </header>
+
+  <!-- VOICE SELECTION -->
+
+  <div class="voice-panel">
+
+    <button class="voice-btn male active" id="maleVoice">
+      <span class="avatar">👦🏻</span>
+      <span class="voice-name">
+        <small>কণ্ঠ</small>
+        ছেলে
+      </span>
+      <span class="radio"></span>
+    </button>
+
+    <button class="voice-btn female" id="femaleVoice">
+      <span class="avatar">👧🏻</span>
+      <span class="voice-name">
+        <small>কণ্ঠ</small>
+        মেয়ে
+      </span>
+      <span class="radio"></span>
+    </button>
+
+    <button class="download-btn" id="downloadButton" aria-label="Download">
+      <i class="fa-solid fa-download"></i>
+    </button>
+
+  </div>
+
+  <!-- READING TEXT -->
+
+  <div class="text-box">
+
+    <div class="read-text" id="readText">
+
+      <!-- পদ্ধতি ১: সরাসরি HTML লেখা -->
+
+      <!--
+      <p>এখানে সরাসরি বাংলা লেখা লিখুন।</p>
+      <p><b style="color:yellow">এই লেখাটি বোল্ড ও রঙিন হবে।</b></p>
+      -->
+
+      <!-- পদ্ধতি ২: TXT URL -->
+
+      <!--
+      <p data-url="https://example.com/story.txt"></p>
+      -->
+
+      <!-- পদ্ধতি ৩: JSON URL -->
+
+      <p data-url="https://masumbillah6778.github.io/sathi-hara-mon/all-writings/part-1.json"></p>
+
+    </div>
+
+  </div>
+
+  <!-- AUDIO PLAYER -->
+
+  <div class="audio-panel">
+
+    <button class="play-button" id="playButton">
+      <i class="fa-solid fa-play"></i>
+    </button>
+
+    <div class="time-display" id="timeDisplay">00:00</div>
+
+    <div class="audio-progress" id="audioProgress">
+      <div class="audio-progress-fill" id="audioProgressFill"></div>
+    </div>
+
+    <button class="speed-button" id="speedButton">0.9x</button>
+
+    <button class="more-button" id="downloadTextButton">
+      <i class="fa-solid fa-ellipsis-vertical"></i>
+    </button>
+
+  </div>
+
+  <!-- BOTTOM PROGRESS -->
+
+  <div class="progress-panel">
+
+    <div class="progress-fill" id="progressFill"></div>
+
+    <div class="progress-label" id="progressLabel">
+      পড়া হচ্ছে: ০ / ০
+    </div>
+
+  </div>
+
+</div>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://masumbillah6778.github.io/tones/jonom-jonom-tako-pasha.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://masumbillah6778.github.io/sathi-hara-mon/js/auto-reading.js"></script>
+
+</body>
+</html>
