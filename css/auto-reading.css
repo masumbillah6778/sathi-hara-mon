@@ -203,6 +203,9 @@ html,body{
 
 
 
+
+
+
 .text-box{
   background-image: url("https://masumbillah6778.github.io/sathi-hara-mon/images/sathi-hara-mon.png");
   background-size: cover;
@@ -448,7 +451,14 @@ html,body{
   z-index:1;
 }
 
-/* SMALL SCREEN */
+
+
+
+
+
+
+
+/*================== SMALL SCREEN ========================*/
 
 @media(max-width:500px){
 
