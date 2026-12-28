@@ -331,6 +331,22 @@ html,body{
   text-shadow: none;
 }
 
+.read-text span {
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    red, orange, yellow,
+    lime, blue, violet
+  ) 1;
+}
+
+
+
+
+
+
 /* AUDIO PLAYER */
 
 .audio-panel{
