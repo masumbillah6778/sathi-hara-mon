@@ -332,11 +332,21 @@ html,body{
   text-shadow: none;
 }
 
-.text-box .read-text span {
-  display: inline-block;
-  border-bottom: 3px solid transparent;
-  border-image: linear-gradient(to right, red, orange, yellow, green, blue) 1;
-  padding-bottom: 2px;
+#readText span.multi-border {
+    display: inline-block;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.multi-border::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(to right, red, orange, yellow, green, blue);
 }
 
 
