@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -13,68 +14,138 @@
 <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
 <link rel="stylesheet" href="https://masumbillah6778.github.io/fonts/bangla/bangla-custom-font.css">
 <link rel="stylesheet" href="https://masumbillah6778.github.io/css/custom-scrollbar.css">
+
 <link rel="icon" type="image/x-icon" href="https://masumbillah6778.github.io/images/icon/music-icon1.png">
 
 <title>সাথী হারা মন উপন্যাস - ২০৩০</title>
 
 <link rel="stylesheet" href="https://masumbillah6778.github.io/sathi-hara-mon/css/auto-reading.css">
 
+<style>
+
+/* শুধু লেখার বক্স স্ক্রল হবে */
+
+.text-box {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+}
+
+#readText {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
+  max-height: 100%;
+  width: 100%;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-padding-block: 45%;
+}
+
+/* মোবাইল */
+
+@media(max-width:500px) {
+
+  .text-box {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden !important;
+  }
+
+  #readText {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+}
+
+/* মোট সময় */
+
+.audio-panel .total-time-display {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  margin-left: 5px;
+}
+
+/* প্রগ্রেস বার */
+
+.audio-panel .audio-progress {
+  flex: 1 1 auto;
+  min-width: 20px;
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="reader">
 
-  <header class="header">
+<header class="header">
 
-    <div class="logo-circle">
-      <img src="https://masumbillah6778.github.io/images/music-thumbnail-10.jpg" alt="বাম পাশের ছবি">
-    </div>
-
-    <div class="heading">
-      <h1>সাথী হারা মন <span>- মুনা</span></h1>
-      <h2>পাঠ - ১</h2>
-    </div>
-
-    <div class="logo-circle">
-      <img src="https://masumbillah6778.github.io/sathi-hara-mon/images/sathi-hara-mon.png" alt="ডান পাশের ছবি">
-    </div>
-
-  </header>
-
-  <div class="voice-panel">
-
-    <button class="voice-btn male active" id="maleVoice">
-      <span class="avatar">👦🏻</span>
-      <span class="voice-name">
-        <small>কণ্ঠ</small>
-        ছেলে
-      </span>
-      <span class="radio"></span>
-    </button>
-
-    <button class="voice-btn female" id="femaleVoice">
-      <span class="avatar">👧🏻</span>
-      <span class="voice-name">
-        <small>কণ্ঠ</small>
-        মেয়ে
-      </span>
-      <span class="radio"></span>
-    </button>
-
-    <button class="download-btn" id="downloadButton" aria-label="Download">
-      <i class="fa-solid fa-download"></i>
-    </button>
-
+  <div class="logo-circle">
+    <img src="https://masumbillah6778.github.io/images/music-thumbnail-10.jpg" alt="বাম পাশের ছবি">
   </div>
 
-  <div class="text-box">
+  <div class="heading">
+    <h1>সাথী হারা মন <span>- মুনা</span></h1>
+    <h2>পাঠ - ১</h2>
+  </div>
 
-    <div class="read-text" id="readText">
+  <div class="logo-circle">
+    <img src="https://masumbillah6778.github.io/sathi-hara-mon/images/sathi-hara-mon.png" alt="ডান পাশের ছবি">
+  </div>
 
-      <h2>প্রথম অধ্যায়</h2>
+</header>
 
-      <p> বিসমিল্লাহির রহমানির রহিম।<br />
+
+<div class="voice-panel">
+
+  <button class="voice-btn male active" id="maleVoice">
+    <span class="avatar">👦🏻</span>
+    <span class="voice-name">
+      <small>কণ্ঠ</small>
+      ছেলে
+    </span>
+    <span class="radio"></span>
+  </button>
+
+  <button class="voice-btn female" id="femaleVoice">
+    <span class="avatar">👧🏻</span>
+    <span class="voice-name">
+      <small>কণ্ঠ</small>
+      মেয়ে
+    </span>
+    <span class="radio"></span>
+  </button>
+
+  <button class="download-btn" id="downloadButton" aria-label="Download">
+    <i class="fa-solid fa-download"></i>
+  </button>
+
+</div>
+
+
+<div class="text-box">
+
+  <div class="read-text" id="readText">
+
+    <h2>প্রথম অধ্যায়</h2>
+
+    <p>
+বিসমিল্লাহির রহমানির রহিম।<br />
 আসসালামু ওলাইকুম ওয়া রাহমাতুল্লাহ।<br />
 প্রিয় পাঠক বন্ধুরা কেমন আছেন ? আশা করি ভালোই আছেন।আমি মোঃ তুহিন হোসেন - মুন্না। (সাথী হারা মন ) আমার উপন্যাসটির নাম। আমার এ উপন্যাসটি অনেক দুঃখের অনেক ব্যথার। প্রতিটি পৃষ্ঠায় কতোনা দুচখের হাজারো অশ্রু ঝরে পড়েছে প্রতিটি লাইনে প্রতিটি শব্দে।<br />
 অশ্রু সিক্ত দুটি কথাঃ-, কোনো পাঠক বন্ধু আমার এই উপন্যাসটি পড়ে দয়াকরে হাসাহাসি করবেন না। দয়াকরে কেও খারাপ মন্তব্য করবেন না। হয়তো আমি সম্পূর্ণ ভাবে মনের ভাব প্রকাশ করতে পারিনি। উপন্যাসটির মধ্যে রয়েছে অনেক আনান্দ , অনেক আবেগ , অনেক মায়া , অনেক বিরাহ ব্যথা।এটা আমার জীবনের সর্ব প্রথম উপন্যাস। উপন্যাসটির প্রতিটি শব্দে প্রতিটি লাইনের মধ্যে রয়েছে অফুরান্ত বুক ভরা ভালোবাসা। আর দুনয়ন ভরা টলমলে অশ্রু। কখনই ভাবিনি আমার জীবনের সাথে এরকম একটা হৃদয় ভাঙ্গা ঝড় এসে আমার মন , প্রাণ ও বাকি জীবনকে ভেঙ্গে চুরে তচনচ হয়ে যাবে। আমি দোয়া করি আমার জীবনে যেটা ঘটেছে আমার পাঠক বন্ধুদের জীবনে যেনো এরকম ঘটনা কখনই না ঘটে।<br />
@@ -84,41 +155,50 @@
 <br />
 চরিত্র গুলোর মধ্যেমনি মুন্না এবং রাখি।<br />
 <br />
-উপন্যাসের ঘটনার প্রথম জন্ম হয় - পারভেজ ও সাইফুলের মাধ্যমে। পারভেজ মুন্নার অন্তরঙ্গ বন্ধু। সাইফুল পারভেজের সহদয়। হাবিবুর মুন্নার বন্ধু এবং প্রতিবেশী ভাই। হুমায়ূন মুন্নার বন্ধু সেও প্রতিবেশী ভাই। সোহাগ মুন্নার বন্ধু সেও প্রতিবেশী ভাই। শাহিনা মুন্নার প্রতিবেশী বোন। মন্টু মুন্নার ফুফাতো সমবয়সী ছোট ভাই ও বন্ধু। সোনাভান রাখির গ্রাম্য অন্তরঙ্গ বান্ধবী। ফারিয়া রাখির শহরী অন্তরঙ্গ বান্ধবী। </p>
+উপন্যাসের ঘটনার প্রথম জন্ম হয় - পারভেজ ও সাইফুলের মাধ্যমে। পারভেজ মুন্নার অন্তরঙ্গ বন্ধু। সাইফুল পারভেজের সহদয়। হাবিবুর মুন্নার বন্ধু এবং প্রতিবেশী ভাই। হুমায়ূন মুন্নার বন্ধু সেও প্রতিবেশী ভাই। সোহাগ মুন্নার বন্ধু সেও প্রতিবেশী ভাই। শাহিনা মুন্নার প্রতিবেশী বোন। মন্টু মুন্নার ফুফাতো সমবয়সী ছোট ভাই ও বন্ধু। সোনাভান রাখির গ্রাম্য অন্তরঙ্গ বান্ধবী। ফারিয়া রাখির শহরী অন্তরঙ্গ বান্ধবী।
+    </p>
 
+    <h1>দ্বিতীয় অধ্যায়</h1>
 
-<h1> দ্বিতীয় অধ্যায় </h1>
-    <p> সাতক্ষীরা জেলার বল্লী গ্রামের দক্ষিণ পাড়ায় মোশাররফ হোসেনের বাড়ি। তার পরিবারটি খুব ছোট এবং সুখী পরিবার। পরিবারে মাত্র চার জন সদস্য। স্বামী, স্ত্রী, ছেলে, মেয়ে। মেয়ে থাকলেও সে এখন আর এ পরিবারে থাকে না কারণ প্রপ্ত বয়স্ক হওয়ায় বাবা-মা তাকে ভালো ছেলে দেখে বিয়ে দিয়ে দিয়েছে। এখন পরিবারে মাত্র তিন জন। বাবা-মা ও ছেলে।পরিবারে কেও বসে থাকে না। কোনো না কোনো কাজে পরিবারের সবাই ব্যস্ত থাকে। বাবা পরের ক্ষেতে খামারে কাজ করে সংসার চালায়। মা সংসারের সমস্ত কাজ কর্ম একাই করে। মাঝে মাঝে লোকের নকশি কাঁথা সেলাই করে টাকা উপার্জন করে সে টাকা সংসারে কাজে লাগায়। তাদের একমাত্র ছেলে নাম মুন্না। সেও অবশ্যই কাজ করে। তবে পরের ক্ষেতে খামারে নয়। বাড়ির ক্ষেতে খামারে মাঝে মাঝে বাবাকে সাহায্য করে সে।মুন্না লেখাপড়া করে। মাঝে মাঝে দু-একদিন পকেট খরচার জন্য পরের ক্ষেতে খামারে কাজ করে। অবশ্যই বাবা কোনোদিন বলেনি যে-আমি তোর পকেট খরচের জন্য টাকা দিতে পারবোনা। তবুও কাজে যায় সে বন্ধুদের সাথে। হয়তো এ কারণেই যায় , সব সময় তো আর বাবার পকেট কাটা যায় না। আর বারবার বাবার কাছে টাকা চাইতেও তার বিবেক বাধা দেয়। তারা বড় লোক নয় তবে গরীবও নয়। তারা মধ্যবিত্ত পরিবারের মধ্যে একটি পরিবার। তাদের একটা মাটির তৈরি ঘর আছে। ঘরের উত্তর পাশে একটা কামরা আছে সেখানে মুন্না থাকে। আর বাবা-মা ঘরের বারন্দায় থাকে। ঘরের দক্ষিণ পাশে একটা গোয়াল ঘর আছে সেখানে তারা দু-একটা ছাগল গরু পালে। ঘরের সামনে আটো ছোট একটা রান্না ঘর আছে। আর আছে মাঝারি ধরনের একটা উঠান। বাড়ির উত্তরে কামরার পাশ দিয়ে এঁকে বেকেঁ চলে গেছে গ্রাম্য রাস্তা। বহু দূরের মানুষ এ রাস্তা দিয়ে বাজারে যাতায়াত করে। বাজারটা বেশি দূরে নয় আধা কিলোমিটারের মতো হবে। বাড়ির পূর্ব দিকে দু-চারটে বাড়ি পার হতেই চোখে পড়ে একটা গ্রাম্য প্রাইমারি স্কুল। স্কুলটির নাম কাঁঠালতলা বেসরকারি রেজিঃ প্রথমিক বিদ্যালয়। স্কুলটি কাঁঠালতলা গ্রামের মধ্যে তাই স্কুলটির নাম কাঁঠালতলা নাম করণ করা হয়েছে। মুন্না সেখানে লেখাপড়া করে। সেখান থেকে <b>২০০৫</b> সালে পঞ্চম শ্রেণী পাশ করে আখড়াখোলা মুকুন্দপুর দাখিল মাদ্রাসায় লেখাপড়ার জন্য চলে যায়। সেখান থেকে অষ্টম শ্রেণী পর্যন্ত লেখাপড়া করে আবার বল্লী মোঃ মুজিবুর রহমান মাধ্যমিক বিদ্যালয়ে এসে ভর্তি হয় <b>২০১০</b> সালে এবং সেখানে সে লেখাপড়া করে। বাবা সারাদিন হাড় ভাঙ্গা পরিশ্রম করে মাও কম নয়। তাদের একমাত্র ছেলের কাজ শুধু লেখাপড়া করা। মাঝে মধ্যে বাবা-মাকে সাহায্য করে মুন্না। এভাবে তারা সুখের দিন কাটায়। মুন্না প্রতিদিন স্কুলে যায়। তার বয়স এখন <b>তের বা চৌদ্দ।</b> বয়সের সাথে সাথেই তার চলাফেরা দৈহিক গঠন পরিবর্তন হয়। সঙ্গে জীবনের কিছু চাওয়া-পাওয়ার বিকাশ ঘটে। যেমন- ভালো খাবার, ভালো পোশাক, ভালো থাকার জায়গা। এক কথায় সুন্দর ভোগ বিলাসিতা প্রয়োজন। আর এসব চাওয়া-পাওয়ার মধ্যে অন্তরের চাওয়া-পাওয়া অন্যতম। মানুষের বয়সের সাথে মনের ভাবেরও একটা বিকাশ ঘটে। আসে মনে অফুরান্ত প্রেম, অফুরান্ত ভালোবাসা। মুন্নার জীবনেও এ সময়টা এসেছে। </p>
-    </div>
+    <p>
+সাতক্ষীরা জেলার বল্লী গ্রামের দক্ষিণ পাড়ায় মোশাররফ হোসেনের বাড়ি। তার পরিবারটি খুব ছোট এবং সুখী পরিবার। পরিবারে মাত্র চার জন সদস্য। স্বামী, স্ত্রী, ছেলে, মেয়ে। মেয়ে থাকলেও সে এখন আর এ পরিবারে থাকে না কারণ প্রপ্ত বয়স্ক হওয়ায় বাবা-মা তাকে ভালো ছেলে দেখে বিয়ে দিয়ে দিয়েছে। এখন পরিবারে মাত্র তিন জন। বাবা-মা ও ছেলে।পরিবারে কেও বসে থাকে না। কোনো না কোনো কাজে পরিবারের সবাই ব্যস্ত থাকে। বাবা পরের ক্ষেতে খামারে কাজ করে সংসার চালায়। মা সংসারের সমস্ত কাজ কর্ম একাই করে। মাঝে মাঝে লোকের নকশি কাঁথা সেলাই করে টাকা উপার্জন করে সে টাকা সংসারে কাজে লাগায়। তাদের একমাত্র ছেলে নাম মুন্না। সেও অবশ্যই কাজ করে। তবে পরের ক্ষেতে খামারে নয়। বাড়ির ক্ষেতে খামারে মাঝে মাঝে বাবাকে সাহায্য করে সে।মুন্না লেখাপড়া করে। মাঝে মাঝে দু-একদিন পকেট খরচার জন্য পরের ক্ষেতে খামারে কাজ করে। অবশ্যই বাবা কোনোদিন বলেনি যে-আমি তোর পকেট খরচের জন্য টাকা দিতে পারবোনা। তবুও কাজে যায় সে বন্ধুদের সাথে। হয়তো এ কারণেই যায় , সব সময় তো আর বাবার পকেট কাটা যায় না। আর বারবার বাবার কাছে টাকা চাইতেও তার বিবেক বাধা দেয়। তারা বড় লোক নয় তবে গরীবও নয়। তারা মধ্যবিত্ত পরিবারের মধ্যে একটি পরিবার। তাদের একটা মাটির তৈরি ঘর আছে। ঘরের উত্তর পাশে একটা কামরা আছে সেখানে মুন্না থাকে। আর বাবা-মা ঘরের বারন্দায় থাকে। ঘরের দক্ষিণ পাশে একটা গোয়াল ঘর আছে সেখানে তারা দু-একটা ছাগল গরু পালে। ঘরের সামনে আটো ছোট একটা রান্না ঘর আছে। আর আছে মাঝারি ধরনের একটা উঠান। বাড়ির উত্তরে কামরার পাশ দিয়ে এঁকে বেকেঁ চলে গেছে গ্রাম্য রাস্তা। বহু দূরের মানুষ এ রাস্তা দিয়ে বাজারে যাতায়াত করে। বাজারটা বেশি দূরে নয় আধা কিলোমিটারের মতো হবে। বাড়ির পূর্ব দিকে দু-চারটে বাড়ি পার হতেই চোখে পড়ে একটা গ্রাম্য প্রাইমারি স্কুল। স্কুলটির নাম কাঁঠালতলা বেসরকারি রেজিঃ প্রথমিক বিদ্যালয়। স্কুলটি কাঁঠালতলা গ্রামের মধ্যে তাই স্কুলটির নাম কাঁঠালতলা নাম করণ করা হয়েছে। মুন্না সেখানে লেখাপড়া করে। সেখান থেকে <b>২০০৫</b> সালে পঞ্চম শ্রেণী পাশ করে আখড়াখোলা মুকুন্দপুর দাখিল মাদ্রাসায় লেখাপড়ার জন্য চলে যায়। সেখান থেকে অষ্টম শ্রেণী পর্যন্ত লেখাপড়া করে আবার বল্লী মোঃ মুজিবুর রহমান মাধ্যমিক বিদ্যালয়ে এসে ভর্তি হয় <b>২০১০</b> সালে এবং সেখানে সে লেখাপড়া করে। বাবা সারাদিন হাড় ভাঙ্গা পরিশ্রম করে মাও কম নয়। তাদের একমাত্র ছেলের কাজ শুধু লেখাপড়া করা। মাঝে মধ্যে বাবা-মাকে সাহায্য করে মুন্না। এভাবে তারা সুখের দিন কাটায়। মুন্না প্রতিদিন স্কুলে যায়। তার বয়স এখন <b>তের বা চৌদ্দ।</b> বয়সের সাথে সাথেই তার চলাফেরা দৈহিক গঠন পরিবর্তন হয়। সঙ্গে জীবনের কিছু চাওয়া-পাওয়ার বিকাশ ঘটে। যেমন- ভালো খাবার, ভালো পোশাক, ভালো থাকার জায়গা। এক কথায় সুন্দর ভোগ বিলাসিতা প্রয়োজন। আর এসব চাওয়া-পাওয়ার মধ্যে অন্তরের চাওয়া-পাওয়া অন্যতম। মানুষের বয়সের সাথে মনের ভাবেরও একটা বিকাশ ঘটে। আসে মনে অফুরান্ত প্রেম, অফুরান্ত ভালোবাসা। মুন্নার জীবনেও এ সময়টা এসেছে।
+    </p>
 
-  </div>
-
-  <div class="audio-panel">
-
-    <button class="play-button" id="playButton">
-      <i class="fa-solid fa-play"></i>
-    </button>
-
-    <div class="time-display" id="timeDisplay">00:00</div>
-
-    <div class="audio-progress">
-      <div class="audio-progress-fill" id="audioProgressFill"></div>
-    </div>
-
-    <button class="speed-button" id="speedButton">1x</button>
-
-    <button class="more-button" id="downloadTextButton">
-      <i class="fa-solid fa-ellipsis-vertical"></i>
-    </button>
-
-  </div>
-
-  <div class="progress-panel">
-    <div class="progress-fill" id="progressFill"></div>
-    <div class="progress-label" id="progressLabel">পড়া হচ্ছেঃ- ০ / ০</div>
   </div>
 
 </div>
+
+
+<div class="audio-panel">
+
+  <button class="play-button" id="playButton">
+    <i class="fa-solid fa-play"></i>
+  </button>
+
+  <div class="time-display" id="timeDisplay">00:00</div>
+
+  <div class="audio-progress">
+    <div class="audio-progress-fill" id="audioProgressFill"></div>
+  </div>
+
+  <div class="time-display total-time-display" id="totalTimeDisplay">00:00</div>
+
+  <button class="speed-button" id="speedButton">1x</button>
+
+  <button class="more-button" id="downloadTextButton">
+    <i class="fa-solid fa-ellipsis-vertical"></i>
+  </button>
+
+</div>
+
+
+<div class="progress-panel">
+  <div class="progress-fill" id="progressFill"></div>
+  <div class="progress-label" id="progressLabel">পড়া হচ্ছেঃ- ০ / ০</div>
+</div>
+
+</div>
+
 
 <audio id="bgMusic" loop preload="auto">
   <source src="https://masumbillah6778.github.io/tones/jonom-jonom-tako-pasha.mp3" type="audio/mpeg">
@@ -127,23 +207,17 @@
 
 <script>
 
-/* =================================
-   SETTINGS
-================================= */
+/* SETTINGS */
 
 const MUSIC_VOLUME = 0.15;
-
 let SPEECH_RATE = 1;
 
 const SPEECH_PITCH = 1;
 const SPEECH_VOLUME = 1;
-
 const FEMALE_VOICE_INDEX = 2;
 
 
-/* =================================
-   ELEMENTS
-================================= */
+/* ELEMENTS */
 
 const readText = document.getElementById("readText");
 const playButton = document.getElementById("playButton");
@@ -155,13 +229,12 @@ const femaleButton = document.getElementById("femaleVoice");
 const speedButton = document.getElementById("speedButton");
 const audioProgressFill = document.getElementById("audioProgressFill");
 const timeDisplay = document.getElementById("timeDisplay");
+const totalTimeDisplay = document.getElementById("totalTimeDisplay");
 const downloadButton = document.getElementById("downloadButton");
 const downloadTextButton = document.getElementById("downloadTextButton");
 
 
-/* =================================
-   TEXT SETTINGS
-================================= */
+/* TEXT SETTINGS */
 
 let originalText = "";
 let sentences = [];
@@ -175,14 +248,10 @@ let timer = null;
 let session = 0;
 let loadingPromise = null;
 
-/* Estimated reading duration in seconds */
-
 let estimatedDuration = 0;
 
 
-/* =================================
-   VOICE SETTINGS
-================================= */
+/* VOICE SETTINGS */
 
 let selectedGender = "male";
 let selectedVoice = null;
@@ -214,9 +283,20 @@ loadVoices();
 speechSynthesis.onvoiceschanged = loadVoices;
 
 
-/* =================================
-   HTML CONTENT EXTRACTION
-================================= */
+/* MUSIC CONTROL */
+
+function stopBackgroundMusic(){
+
+  music.pause();
+
+  try{
+    music.currentTime = 0;
+  }catch(error){}
+
+}
+
+
+/* HTML CONTENT EXTRACTION */
 
 function extractText(html){
 
@@ -232,9 +312,7 @@ function extractText(html){
 }
 
 
-/* =================================
-   JSON CONTENT READER
-================================= */
+/* JSON CONTENT READER */
 
 function extractJSONContent(data){
 
@@ -283,9 +361,7 @@ function extractJSONContent(data){
   }
 
   if(typeof data.text === "string"){
-
     return `<p>${escapeHTML(data.text).replace(/\r?\n/g,"<br>")}</p>`;
-
   }
 
   throw new Error("JSON-এর content, text অথবা chapters পাওয়া যায়নি");
@@ -293,9 +369,7 @@ function extractJSONContent(data){
 }
 
 
-/* =================================
-   ESCAPE HTML
-================================= */
+/* ESCAPE HTML */
 
 function escapeHTML(text){
 
@@ -307,9 +381,7 @@ function escapeHTML(text){
 }
 
 
-/* =================================
-   HTML + TXT + JSON LOADER
-================================= */
+/* HTML + TXT + JSON LOADER */
 
 async function loadReadingText(){
 
@@ -339,10 +411,8 @@ async function loadReadingText(){
       const linkedElements = urls.filter(item => item.url);
 
       if(!linkedElements.length){
-
         createSentences();
         return;
-
       }
 
       const results = await Promise.all(
@@ -372,8 +442,6 @@ async function loadReadingText(){
             .pop()
             .toLowerCase();
 
-          // JSON
-
           if(
             extension === "json" ||
             content.startsWith("{") ||
@@ -388,8 +456,6 @@ async function loadReadingText(){
             };
 
           }
-
-          // HTML
 
           if(
             extension === "html" ||
@@ -414,8 +480,6 @@ async function loadReadingText(){
             };
 
           }
-
-          // TXT
 
           return {
             element:item.element,
@@ -462,9 +526,7 @@ async function loadReadingText(){
 }
 
 
-/* =================================
-   SENTENCE PREPARATION
-================================= */
+/* SENTENCE PREPARATION */
 
 function createSentences(){
 
@@ -506,7 +568,6 @@ function createSentences(){
   while(node = walker.nextNode()){
 
     const text = node.textContent;
-
     const regex = /[^।?!]+[।?!]+|[^।?!]+$/g;
 
     let match;
@@ -516,12 +577,10 @@ function createSentences(){
       if(!match[0].trim()) continue;
 
       tasks.push({
-
         node:node,
         start:match.index,
         end:match.index + match[0].length,
         text:match[0].trim()
-
       });
 
     }
@@ -567,48 +626,156 @@ function createSentences(){
 
   originalText = sentences.join("\n");
 
-  // Calculate estimated reading duration
-
   calculateEstimatedDuration();
-
   updateProgress();
 
-  // Reset time progress
+  elapsedBefore = 0;
+  startedAt = 0;
 
   audioProgressFill.style.width = "0%";
-
   timeDisplay.textContent = "00:00";
+
+  updateTotalTime();
 
 }
 
 
-/* =================================
-   ESTIMATED DURATION
-================================= */
+/* WORD COUNT */
 
-function calculateEstimatedDuration(){
+function countWords(text){
 
-  const wordCount = originalText
+  return text
     .trim()
     .split(/\s+/)
     .filter(Boolean)
     .length;
 
-  // আনুমানিক প্রতি মিনিটে ১৩২ শব্দ
+}
 
-  const wordsPerSecond = 2.2 * SPEECH_RATE;
 
-  estimatedDuration = Math.max(
-    1,
-    wordCount / wordsPerSecond
+/* TOTAL WORD COUNT */
+
+function getTotalWords(){
+
+  return sentences.reduce(
+    (total,sentence)=>total + countWords(sentence),
+    0
   );
 
 }
 
 
-/* =================================
-   DISPLAY PROGRESS
-================================= */
+/* COMPLETED WORD COUNT */
+
+function getCompletedWords(){
+
+  return sentences
+    .slice(0,currentIndex)
+    .reduce(
+      (total,sentence)=>total + countWords(sentence),
+      0
+    );
+
+}
+
+
+/* TIME FORMAT */
+
+function formatTime(seconds){
+
+  seconds = Math.max(0,Math.ceil(seconds || 0));
+
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+
+  return (
+    String(minutes).padStart(2,"0") + ":" +
+    String(remainingSeconds).padStart(2,"0")
+  );
+
+}
+
+
+/* ELAPSED TIME */
+
+function getElapsedTime(){
+
+  return elapsedBefore +
+    (isPlaying ? (Date.now()-startedAt)/1000 : 0);
+
+}
+
+
+/* INITIAL ESTIMATED DURATION */
+
+function calculateEstimatedDuration(){
+
+  const totalWords = getTotalWords();
+
+  const wordsPerSecond = 2.2 * SPEECH_RATE;
+
+  estimatedDuration = Math.max(
+    1,
+    totalWords / wordsPerSecond
+  );
+
+  updateTotalTime();
+
+}
+
+
+/* ADAPTIVE TOTAL TIME */
+
+/*
+  প্রথমে আনুমানিক সময় দেখাবে।
+  বাক্য শেষ হওয়ার পর প্রকৃত পড়ার গতি হিসাব করবে।
+  এরপর মোট শব্দ ও প্রকৃত গতির ভিত্তিতে
+  মোট সময় সংশোধন করবে।
+*/
+
+function updateAdaptiveDuration(){
+
+  const totalWords = getTotalWords();
+  const completedWords = getCompletedWords();
+  const elapsed = getElapsedTime();
+
+  if(
+    totalWords <= 0 ||
+    completedWords <= 0 ||
+    elapsed <= 0
+  ){
+    return;
+  }
+
+  const actualWordsPerSecond =
+    completedWords / elapsed;
+
+  if(actualWordsPerSecond <= 0) return;
+
+  estimatedDuration =
+    totalWords / actualWordsPerSecond;
+
+  estimatedDuration = Math.max(
+    elapsed,
+    estimatedDuration
+  );
+
+  updateTotalTime();
+
+}
+
+
+/* TOTAL TIME DISPLAY */
+
+function updateTotalTime(){
+
+  totalTimeDisplay.textContent =
+    formatTime(estimatedDuration);
+
+}
+
+
+/* DISPLAY PROGRESS */
 
 function updateProgress(){
 
@@ -633,25 +800,13 @@ function updateProgress(){
 }
 
 
-/* =================================
-   TIME PROGRESS BAR
-   FIXED: SECOND BASED PROGRESS
-================================= */
+/* TIME PROGRESS */
 
 function updateTime(){
 
-  const elapsed =
-    elapsedBefore +
-    (Date.now()-startedAt)/1000;
+  const elapsed = getElapsedTime();
 
-  const minutes = Math.floor(elapsed/60);
-  const seconds = Math.floor(elapsed%60);
-
-  timeDisplay.textContent =
-    String(minutes).padStart(2,"0")+":"+
-    String(seconds).padStart(2,"0");
-
-  // প্রতি সেকেন্ডে প্রগ্রেস আপডেট
+  timeDisplay.textContent = formatTime(elapsed);
 
   const percentage = estimatedDuration
     ? Math.min(
@@ -666,9 +821,7 @@ function updateTime(){
 }
 
 
-/* =================================
-   HIGHLIGHT + BOX ONLY SCROLL
-================================= */
+/* AUTO SCROLL + HIGHLIGHT */
 
 function highlightSentence(index){
 
@@ -684,30 +837,47 @@ function highlightSentence(index){
 
   active.classList.add("active");
 
-  const box = readText.closest(".text-box");
+  const container = readText;
 
-  if(!box) return;
+  requestAnimationFrame(()=>{
 
-  const boxRect = box.getBoundingClientRect();
-  const activeRect = active.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
 
-  const targetScroll =
-    activeRect.top -
-    boxRect.top -
-    (box.clientHeight / 2) +
-    (activeRect.height / 2);
+    const currentScroll = container.scrollTop;
 
-  box.scrollBy({
-    top:targetScroll,
-    behavior:"smooth"
+    const activeTop =
+      activeRect.top -
+      containerRect.top +
+      currentScroll;
+
+    const activeHeight = activeRect.height;
+
+    const targetScroll =
+      activeTop -
+      (container.clientHeight / 2) +
+      (activeHeight / 2);
+
+    const maxScroll =
+      container.scrollHeight -
+      container.clientHeight;
+
+    const finalScroll = Math.max(
+      0,
+      Math.min(targetScroll,maxScroll)
+    );
+
+    container.scrollTo({
+      top:finalScroll,
+      behavior:"smooth"
+    });
+
   });
 
 }
 
 
-/* =================================
-   VOICE SELECTION
-================================= */
+/* VOICE SELECTION */
 
 function selectGender(gender){
 
@@ -740,9 +910,7 @@ femaleButton.addEventListener("click",()=>{
 });
 
 
-/* =================================
-   SPEECH
-================================= */
+/* SPEECH */
 
 function playCurrentSentence(){
 
@@ -779,6 +947,10 @@ function playCurrentSentence(){
 
     updateProgress();
 
+    /* প্রতিটি বাক্য শেষে প্রকৃত গতি দিয়ে মোট সময় আপডেট */
+
+    updateAdaptiveDuration();
+
     if(currentIndex < sentences.length){
       playCurrentSentence();
     }else{
@@ -805,9 +977,7 @@ function playCurrentSentence(){
 }
 
 
-/* =================================
-   PLAY
-================================= */
+/* PLAY */
 
 async function startReading(){
 
@@ -827,15 +997,17 @@ async function startReading(){
     timeDisplay.textContent = "00:00";
     audioProgressFill.style.width = "0%";
 
+    calculateEstimatedDuration();
+
+    readText.scrollTop = 0;
+
   }
 
   loadVoices();
 
-  // Recalculate according to current speed
-
-  calculateEstimatedDuration();
-
   session++;
+
+  const currentSession = session;
 
   isPlaying = true;
 
@@ -846,13 +1018,25 @@ async function startReading(){
 
   music.volume = MUSIC_VOLUME;
 
-  music.play().catch(()=>{});
+  const musicPromise = music.play();
+
+  if(musicPromise && typeof musicPromise.then === "function"){
+
+    musicPromise.then(()=>{
+
+      if(!isPlaying || session !== currentSession){
+        stopBackgroundMusic();
+      }
+
+    }).catch(error=>{
+      console.warn("Background music play error:",error);
+    });
+
+  }
 
   playCurrentSentence();
 
   clearInterval(timer);
-
-  // প্রতি ১ সেকেন্ডে টাইম ও প্রগ্রেস আপডেট
 
   timer = setInterval(updateTime,1000);
 
@@ -861,24 +1045,20 @@ async function startReading(){
 }
 
 
-/* =================================
-   PAUSE
-================================= */
+/* PAUSE */
 
 function pauseReading(){
 
   if(!isPlaying) return;
-
-  // শেষ সময় সংরক্ষণ
 
   elapsedBefore +=
     (Date.now()-startedAt)/1000;
 
   isPlaying = false;
 
-  speechSynthesis.cancel();
-
   session++;
+
+  speechSynthesis.cancel();
 
   clearInterval(timer);
 
@@ -892,9 +1072,7 @@ function pauseReading(){
 }
 
 
-/* =================================
-   TOGGLE
-================================= */
+/* TOGGLE */
 
 playButton.addEventListener("click",()=>{
 
@@ -907,36 +1085,38 @@ playButton.addEventListener("click",()=>{
 });
 
 
-/* =================================
-   FINISH
-================================= */
+/* FINISH */
 
 function finishReading(){
 
-  // Final elapsed time
+  if(!isPlaying) return;
 
   elapsedBefore +=
     (Date.now()-startedAt)/1000;
 
   isPlaying = false;
 
-  speechSynthesis.cancel();
-
   session++;
 
-  currentIndex = sentences.length;
+  speechSynthesis.cancel();
 
   clearInterval(timer);
 
+  currentIndex = sentences.length;
+
+  /* শেষ হলে মোট সময় ও বর্তমান সময় সমান */
+
+  estimatedDuration = elapsedBefore;
+
+  updateTotalTime();
   updateTime();
 
   playButton.innerHTML =
     '<i class="fa-solid fa-rotate-right"></i>';
 
-  music.pause();
+  stopBackgroundMusic();
 
   progressFill.style.width = "100%";
-
   audioProgressFill.style.width = "100%";
 
   progressLabel.textContent = "পড়া শেষঃ- 💛";
@@ -944,14 +1124,12 @@ function finishReading(){
 }
 
 
-/* =================================
-   SPEED
-================================= */
+/* SPEED */
 
 speedButton.addEventListener("click",()=>{
 
   const speeds = [
-    0.7,0.8,0.9,1,1.1,1.2,1.3
+    0.5,0.7,1,1.5,1.7
   ];
 
   let index = speeds.indexOf(SPEECH_RATE);
@@ -963,9 +1141,16 @@ speedButton.addEventListener("click",()=>{
   speedButton.textContent =
     SPEECH_RATE+"x";
 
-  // Update estimated duration
+  /*
+    পড়া শুরু না হলে নতুন গতির ভিত্তিতে
+    প্রাথমিক মোট সময় হিসাব হবে।
+    চলমান অবস্থায় প্রকৃত গতির হিসাব
+    পরবর্তী বাক্য শেষ হলে আপডেট হবে।
+  */
 
-  calculateEstimatedDuration();
+  if(!isPlaying && currentIndex === 0){
+    calculateEstimatedDuration();
+  }
 
   if(isPlaying){
     playCurrentSentence();
@@ -976,9 +1161,7 @@ speedButton.addEventListener("click",()=>{
 });
 
 
-/* =================================
-   DOWNLOAD TEXT
-================================= */
+/* DOWNLOAD TEXT */
 
 function downloadText(){
 
@@ -1035,9 +1218,7 @@ downloadTextButton.addEventListener(
 );
 
 
-/* =================================
-   INITIAL
-================================= */
+/* INITIAL */
 
 music.volume = MUSIC_VOLUME;
 
