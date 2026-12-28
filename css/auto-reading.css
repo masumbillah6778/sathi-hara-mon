@@ -243,12 +243,17 @@ html,body{
   transition:background .2s;
 }
 
-.sentence.active{
+#readText .sentence{
+  transition:background .2s ease,color .2s ease;
+}
+
+#readText .sentence.active{
   background-color: yellow;
   color: red;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
   border-radius:5px;
   text-shadow: none;
-  font-weight: 600;
 }
 
 /* AUDIO PLAYER */
