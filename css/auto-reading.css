@@ -331,15 +331,11 @@ html,body{
   text-shadow: none;
 }
 
-.read-text span {
+ span {
   display: inline-block;
-  padding-bottom: 5px;
   border-bottom: 3px solid transparent;
-  border-image: linear-gradient(
-    90deg,
-    red, orange, yellow,
-    lime, blue, violet
-  ) 1;
+  border-image: linear-gradient(to right, red, orange, yellow, green, blue) 1;
+  padding-bottom: 2px;
 }
 
 
