@@ -230,6 +230,82 @@ html,body{
   scrollbar-color:#3987df transparent;
 }
 
+/* শুধু লেখার বক্স স্ক্রল হবে */
+
+.text-box {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+}
+
+#readText {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
+  max-height: 100%;
+  width: 100%;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  scroll-padding-block: 45%;
+}
+
+/* মোবাইল */
+
+@media(max-width:500px) {
+
+  .text-box {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden !important;
+  }
+
+  #readText {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+}
+
+/* মোট সময় */
+
+.audio-panel .total-time-display {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  margin-left: 5px;
+}
+
+/* প্রগ্রেস বার */
+
+.audio-panel .audio-progress {
+  flex: 1 1 auto;
+  min-width: 20px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .read-text::-webkit-scrollbar{
   width:5px;
 }
