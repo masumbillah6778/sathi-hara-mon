@@ -222,6 +222,7 @@ html,body{
   overflow-x:hidden;
   font-size:clamp(23px,4.5vw,54px);
   line-height:1.65;
+  font-family: 'solaiman-lipi';
   color:#080808;
   text-align:justify;
   scroll-behavior:smooth;
