@@ -325,6 +325,7 @@ html,body{
 #readText .sentence.active{
   background-color: yellow;
   color: red;
+  font-weight:bold;
   box-decoration-break:clone;
   -webkit-box-decoration-break:clone;
   border-radius:5px;
